@@ -2,6 +2,8 @@
 
 Jogo da velha para duas pessoas, no mesmo dispositivo.
 
+**[Acesse o site](https://diasjoaovitor.github.io/jogo-da-velha/)**
+
 <p align="center">
   <img src=".github/screenshot.png" alt="Partida vencida pelo jogador O, com um risco na diagonal" width="700">
 </p>
