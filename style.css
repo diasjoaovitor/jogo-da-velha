@@ -1,0 +1,118 @@
+:root {
+  --line-color: #000;
+  --grid-line: 2px solid var(--line-color);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 1.25rem;
+  background-color: #fff;
+  color: #000;
+  font-family: cursive;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(2rem, 10vw, 3rem);
+}
+
+button {
+  border: none;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #1a73e8;
+  outline-offset: -3px;
+}
+
+#restart {
+  margin-top: 1.25rem;
+  padding: 0 0.3rem;
+  border-bottom: var(--grid-line);
+  color: #666;
+  font-size: 1.625rem;
+  font-weight: bold;
+  transition: transform 0.7s;
+}
+
+#restart:hover {
+  transform: scale(1.2);
+}
+
+/* Mantém o espaço do botão para o tabuleiro não mudar de lugar */
+#restart[hidden] {
+  display: inline-block;
+  visibility: hidden;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+#board button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  aspect-ratio: 1;
+  font-size: 5rem;
+  line-height: 1;
+}
+
+#board button:not(:nth-child(3n)) {
+  border-right: var(--grid-line);
+}
+
+#board button:nth-child(-n + 6) {
+  border-bottom: var(--grid-line);
+}
+
+/* Risco sobre as casas da sequência vencedora */
+#board [data-line]::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100% + 4px);
+  height: 4px;
+  background-color: var(--line-color);
+  content: '';
+  transform: translate(-50%, -50%) rotate(var(--angle, 0deg));
+}
+
+#board [data-line='vertical'] {
+  --angle: 90deg;
+}
+
+#board [data-line|='diagonal']::after {
+  width: 144%;
+}
+
+#board [data-line='diagonal-down'] {
+  --angle: 45deg;
+}
+
+#board [data-line='diagonal-up'] {
+  --angle: -45deg;
+}
